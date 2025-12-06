@@ -10,11 +10,12 @@
 BEGIN_DEFINE_SPEC(
 	FTagDependenciesSpec,
 	"OpenUnrealUtilities.Runtime.GameplayTags.TagDependencies",
-	EAutomationTestFlags::ApplicationContextMask | EAutomationTestFlags::ProductFilter)
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::ServerContext | EAutomationTestFlags::CommandletContext | EAutomationTestFlags::ProgramContext | EAutomationTestFlags::ProductFilter)
 	UGameplayTagDependency_TestObject* ObjectA;
 	UGameplayTagDependency_TestObject* ObjectB; // depends on A
 	UGameplayTagDependency_TestObject* ObjectB2;
 	UGameplayTagDependency_TestObject* ObjectC; // depends on B + B2
+
 	// -- for event tests only
 	UGameplayTagDependency_TestEventHandler* EventHandler;
 END_DEFINE_SPEC(FTagDependenciesSpec)

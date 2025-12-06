@@ -253,7 +253,7 @@ void UOUUGameplayTagValidator::InitializeValidator()
 	const auto& TagsManager = UGameplayTagsManager::Get();
 	TArray<TSharedPtr<FGameplayTagNode>> NativeTagNodes;
 	TagsManager.GetAllTagsFromSource(FGameplayTagSource::GetNativeName(), OUT NativeTagNodes);
-	for (const auto NativeTagNode : NativeTagNodes)
+	for (const auto& NativeTagNode : NativeTagNodes)
 	{
 		AllNativeTags.AddTag(NativeTagNode->GetCompleteTag());
 	}

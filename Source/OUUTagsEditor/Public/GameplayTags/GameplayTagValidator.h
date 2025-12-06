@@ -7,7 +7,8 @@
 #include "EditorSubsystem.h"
 #include "Engine/DeveloperSettings.h"
 #include "GameplayTagContainer.h"
-
+//Needed for UE 5.6 to get FGameplayTagNode
+#include "GameplayTagsManager.h"
 #include "GameplayTagValidator.generated.h"
 
 USTRUCT()

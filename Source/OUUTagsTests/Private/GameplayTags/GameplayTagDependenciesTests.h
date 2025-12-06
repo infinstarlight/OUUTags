@@ -16,7 +16,7 @@ public:
 	UPROPERTY()
 	FGameplayTagContainer SourceContainer;
 
-	void AppendOwnTags(FGameplayTagContainer& OutTags) const override { OutTags.AppendTags(SourceContainer); }
+	virtual void AppendOwnTags(FGameplayTagContainer& OutTags) const override { OutTags.AppendTags(SourceContainer); }
 };
 
 UCLASS(HideDropdown, Hidden)

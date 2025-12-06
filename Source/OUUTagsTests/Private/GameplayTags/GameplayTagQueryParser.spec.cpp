@@ -1,10 +1,12 @@
 // Copyright (c) 2023 Jonas Reich & Contributors
 
 #include "GameplayTags/SampleGameplayTags.h"
+#include "Misc/AutomationTest.h"
 
 #if WITH_AUTOMATION_WORKER
 
 	#include "GameplayTags/GameplayTagQueryParser.h"
+
 
 FGameplayTagContainer TagContainerFromStrings(std::initializer_list<FString> TagStrings)
 {
@@ -19,7 +21,8 @@ FGameplayTagContainer TagContainerFromStrings(std::initializer_list<FString> Tag
 BEGIN_DEFINE_SPEC(
 	FGameplayTagQueryParserSpec,
 	"OpenUnrealUtilities.Runtime.GameplayTags.GameplayTagQueryParser",
-	EAutomationTestFlags::ApplicationContextMask | EAutomationTestFlags::ProductFilter)
+	//Seems like The ApplicationContextMask was renamed
+	EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::ProductFilter)
 END_DEFINE_SPEC(FGameplayTagQueryParserSpec)
 
 void FGameplayTagQueryParserSpec::Define()

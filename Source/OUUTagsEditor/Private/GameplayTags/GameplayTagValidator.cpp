@@ -253,7 +253,7 @@ void UOUUGameplayTagValidator::InitializeValidator()
 	const auto& TagsManager = UGameplayTagsManager::Get();
 	TArray<TSharedPtr<FGameplayTagNode>> NativeTagNodes;
 	TagsManager.GetAllTagsFromSource(FGameplayTagSource::GetNativeName(), OUT NativeTagNodes);
-	for (const auto NativeTagNode : NativeTagNodes)
+	for (const auto& NativeTagNode : NativeTagNodes)
 	{
 		AllNativeTags.AddTag(NativeTagNode->GetCompleteTag());
 	}
@@ -291,7 +291,7 @@ bool UOUUGameplayTagValidator::ValidateTag(
 				INVTEXT("{0}: Content tags are not permitted as root tags. Please declare it as a Native tag in C++ "
 						"code, enable {1} or add a validation override for this tag."),
 				FText::FromString(Tag.ToString()),
-				FText::FromString(PREPROCESSOR_TO_STRING(UGameplayTagValidationSettings::bAllowContentRootTags))));
+				FText::FromString(UE_STRINGIZE(UGameplayTagValidationSettings::bAllowContentRootTags))));
 			return false;
 		}
 	}
@@ -413,7 +413,7 @@ bool UOUUGameplayTagValidator::ValidateTag(
 					FText::FromString(Tag.ToString()),
 					FText::FromString(FirstNativeTag.ToString()),
 					FText::FromString(
-						PREPROCESSOR_TO_STRING(UGameplayTagValidationSettings::bDefaultAllowContentTagChildren))));
+						UE_STRINGIZE(UGameplayTagValidationSettings::bDefaultAllowContentTagChildren))));
 				return false;
 			}
 		}

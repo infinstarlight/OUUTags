@@ -303,11 +303,11 @@ private:                                                                        
 	#define PRIVATE_TYPED_GAMEPLAY_TAG_EDITOR_IMPL(TagType)                                                            \
 		static void RegisterCustomProperyTypeLayout()                                                                  \
 		{                                                                                                              \
-			TypedTagImplType::RegisterPropertTypeLayout(PREPROCESSOR_TO_STRING(TagType));                              \
+			TypedTagImplType::RegisterPropertTypeLayout(UE_STRINGIZE(TagType));                              \
 		}                                                                                                              \
 		static void UnregisterCustomProperyTypeLayout()                                                                \
 		{                                                                                                              \
-			TypedTagImplType::UnregisterPropertTypeLayout(PREPROCESSOR_TO_STRING(TagType));                            \
+			TypedTagImplType::UnregisterPropertTypeLayout(UE_STRINGIZE(TagType));                            \
 		}
 #else
 	#define PRIVATE_TYPED_GAMEPLAY_TAG_EDITOR_IMPL(TagName) PREPROCESSOR_NOTHING

@@ -7,7 +7,7 @@
 
 #define OUU_DECLARE_GAMEPLAY_TAGS_START_IMPL(MODULE_API, TagType, RootTagName, Description, InFlags)                   \
 	struct TagType;                                                                                                    \
-	extern TagType TagType##_Instance;                                                                                 \
+	extern MODULE_API TagType TagType##_Instance;                                                                                 \
 	struct MODULE_API TagType : public TLiteralGameplayTag<TagType, TagType, TagType>                                  \
 	{                                                                                                                  \
 		using EFlags = ELiteralGameplayTagFlags;                                                                       \
@@ -32,7 +32,7 @@
 	{                                                                                                                  \
 		static const ELiteralGameplayTagFlags Flags = InFlags;                                                         \
 		static const bool bAutoAddNativeTag = bool(Flags & ELiteralGameplayTagFlags::AutoRegister);                    \
-		PRIVATE_OUU_GTAG_COMMON_FUNCS_IMPL(PREPROCESSOR_TO_STRING(TagType), TagDescription)                            \
+		PRIVATE_OUU_GTAG_COMMON_FUNCS_IMPL(UE_STRINGIZE(TagType), TagDescription)                            \
 		PRIVATE_OUU_GTAG_GETTER_IMPL(TagType, RootTagType)                                                             \
 	public:                                                                                                            \
 		static const TagType& GetInstance() { return ParentTagType::GetInstance().TagType##_Instance; }

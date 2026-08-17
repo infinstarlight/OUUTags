@@ -256,7 +256,7 @@ bool operator==(const FGameplayTag& LHS, const TLiteralGameplayTag<SelfTagType, 
  */
 #define OUU_DECLARE_GAMEPLAY_TAGS_EXTENSION_START(MODULE_API, TagType, TagTypeToExtend)                                \
 	struct TagType;                                                                                                    \
-	extern TagType TagType##_Instance;                                                                                 \
+	extern MODULE_API TagType TagType##_Instance;                                                                                 \
 	struct MODULE_API TagType : public TLiteralGameplayTag<TagType, TagType, TagType>                                  \
 	{                                                                                                                  \
 		using EFlags = ELiteralGameplayTagFlags;                                                                       \
@@ -367,14 +367,14 @@ namespace OUUTags::Private
 		static FGameplayTag Get()
 		{
 			static FGameplayTag Tag = Super::RequestTag();
-			UE_CLOG(
-				Tag == Tag.EmptyTag,
-				LogOUUTags,
-				Error,
-				TEXT("Requested Gameplay Tag %s was not found, tags must be loaded from config or registered as a "
-					 "native "
-					 "tag"),
-				*OwningType::GetName());
+			//UE_LOG(
+			//	Tag == Tag.EmptyTag,
+			//	LogOUUTags,
+			//	Error,
+			//	TEXT("Requested Gameplay Tag %s was not found, tags must be loaded from config or registered as a "
+			//		 "native "
+			//		 "tag"),
+			//	*OwningType::GetName());
 			return Tag;
 		}
 	};
